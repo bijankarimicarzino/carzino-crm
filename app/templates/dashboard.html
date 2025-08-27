@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4 text-center fw-bold text-white">پنل مدیریت کارزینو</h1>
+    <p class="text-center mb-5 text-muted opacity-75">به داشبورد خوش آمدید! از منوی سمت راست گزینه مورد نظر خود را انتخاب کنید.</p>
+
+    <!-- کارت‌های داشبورد اصلی -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-sm-6">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-3">
+                    <i class="bi bi-people-fill display-6 text-primary opacity-75"></i>
+                    <h6 class="card-title mt-2 text-white fw-medium">کل مشتری‌ها</h6>
+                    <p class="card-text display-6 fw-bold text-gradient">{{ total_customers }}</p>
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div class="progress-bar bg-primary" style="width: 100%;" role="progressbar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-3">
+                    <i class="bi bi-tools display-6 text-success opacity-75"></i>
+                    <h6 class="card-title mt-2 text-white fw-medium">کل سرویس‌ها</h6>
+                    <p class="card-text display-6 fw-bold text-gradient">{{ total_services }}</p>
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div class="progress-bar bg-success" style="width: 100%;" role="progressbar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-3">
+                    <i class="bi bi-hourglass-split display-6 text-danger opacity-75"></i>
+                    <h6 class="card-title mt-2 text-white fw-medium">مشتریان منقضی</h6>
+                    <p class="card-text display-6 fw-bold text-gradient">{{ expired_customers }}</p>
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div class="progress-bar bg-danger" style="width: 100%;" role="progressbar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-3">
+                    <i class="bi bi-wallet2 display-6 text-warning opacity-75"></i>
+                    <h6 class="card-title mt-2 text-white fw-medium">مشتریان اقساط</h6>
+                    <p class="card-text display-6 fw-bold text-gradient">{{ installment_customers }}</p>
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div class="progress-bar bg-warning" style="width: 100%;" role="progressbar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- کارت‌های تعاملی هوشمند -->
+    <div class="row g-4">
+        <!-- کارت 1: بیشترین کاربران بر اساس شهر -->
+        <div class="col-md-6 col-sm-12">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body p-3 bg-dark">
+                    <h6 class="card-title text-center text-white fw-medium">بیشترین کاربران بر اساس شهر</h6>
+                    <div class="d-flex flex-wrap justify-content-around mt-3">
+                        {% for item in city_data %}
+                        <div class="text-center me-2 mb-2">
+                            <span class="badge bg-primary rounded-pill p-2">{{ item.count }}</span>
+                            <p class="text-white small mt-1">{{ item.city or "نامشخص" }}</p>
+                        </div>
+                        {% endfor %}
+                        {% if not city_data or city_data|length == 0 %}
+                        <p class="text-center text-muted mt-3">داده‌ای وجود ندارد</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- کارت 2: هزینه امداد ماهانه -->
+        <div class="col-md-6 col-sm-12">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body p-3 bg-dark">
+                    <h6 class="card-title text-center text-white fw-medium">هزینه امداد ماهانه (تومان)</h6>
+                    <div class="d-flex flex-wrap justify-content-around mt-3">
+                        {% for item in cost_data %}
+                        <div class="text-center me-2 mb-2">
+                            <span class="badge bg-success rounded-pill p-2">{{ (item.total_cost or 0) | round | int }}</span>
+                            <p class="text-white small mt-1">{{ item.jalali_date }}</p>
+                        </div>
+                        {% endfor %}
+                        {% if not cost_data or cost_data|length == 0 %}
+                        <p class="text-center text-muted mt-3">داده‌ای وجود ندارد</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- کارت 3: بیشترین خرابی خودرو -->
+        <div class="col-md-6 col-sm-12">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body p-3 bg-dark">
+                    <h6 class="card-title text-center text-white fw-medium">بیشترین خرابی خودرو</h6>
+                    <div class="d-flex flex-wrap justify-content-around mt-3">
+                        {% for item in car_type_data %}
+                        <div class="text-center me-2 mb-2">
+                            <span class="badge bg-danger rounded-pill p-2">{{ item.count }}</span>
+                            <p class="text-white small mt-1">{{ item.car_type or "نامشخص" }}</p>
+                        </div>
+                        {% endfor %}
+                        {% if not car_type_data or car_type_data|length == 0 %}
+                        <p class="text-center text-muted mt-3">داده‌ای وجود ندارد</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- کارت 4: نوع خرابی -->
+        <div class="col-md-6 col-sm-12">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body p-3 bg-dark">
+                    <h6 class="card-title text-center text-white fw-medium">نوع خرابی</h6>
+                    <div class="d-flex flex-wrap justify-content-around mt-3">
+                        {% for item in service_type_data %}
+                        <div class="text-center me-2 mb-2">
+                            <span class="badge bg-warning rounded-pill p-2">{{ item.count }}</span>
+                            <p class="text-white small mt-1">{{ item.service_type or "نامشخص" }}</p>
+                        </div>
+                        {% endfor %}
+                        {% if not service_type_data or service_type_data|length == 0 %}
+                        <p class="text-center text-muted mt-3">داده‌ای وجود ندارد</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- کارت 5: رضایت‌سنجی -->
+        <div class="col-md-6 col-sm-12">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body p-3 bg-dark">
+                    <h6 class="card-title text-center text-white fw-medium">رضایت‌سنجی (%)</h6>
+                    <div class="d-flex flex-wrap justify-content-around mt-3">
+                        {% for item in satisfaction_data %}
+                        <div class="text-center me-2 mb-2">
+                            <span class="badge bg-success rounded-pill p-2">{{ (item.count * 20) if item.count else 0 }}%</span>
+                            <p class="text-white small mt-1">{{ item.satisfaction or "نامشخص" }}</p>
+                        </div>
+                        {% endfor %}
+                        {% if not satisfaction_data or satisfaction_data|length == 0 %}
+                        <p class="text-center text-muted mt-3">داده‌ای وجود ندارد</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- کارت 6: تعداد سرویس ثبت‌شده -->
+        <div class="col-md-6 col-sm-12">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body p-3 bg-dark">
+                    <h6 class="card-title text-center text-white fw-medium">تعداد سرویس ثبت‌شده</h6>
+                    <div class="d-flex flex-wrap justify-content-around mt-3">
+                        {% for item in service_count_data %}
+                        <div class="text-center me-2 mb-2">
+                            <span class="badge bg-primary rounded-pill p-2">{{ item.count }}</span>
+                            <p class="text-white small mt-1">{{ item.jalali_date }}</p>
+                        </div>
+                        {% endfor %}
+                        {% if not service_count_data or service_count_data|length == 0 %}
+                        <p class="text-center text-muted mt-3">داده‌ای وجود ندارد</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- کارت 7: درآمد ماهانه -->
+        <div class="col-md-6 col-sm-12">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body p-3 bg-dark">
+                    <h6 class="card-title text-center text-white fw-medium">درآمد ماهانه (تومان)</h6>
+                    <div class="d-flex flex-wrap justify-content-around mt-3">
+                        {% for item in monthly_income_data %}
+                        <div class="text-center me-2 mb-2">
+                            <span class="badge bg-info rounded-pill p-2">{{ (item.total) | round | int }}</span>
+                            <p class="text-white small mt-1">{{ item.jalali_date }}</p>
+                        </div>
+                        {% endfor %}
+                        {% if not monthly_income_data or monthly_income_data|length == 0 %}
+                        <p class="text-center text-muted mt-3">داده‌ای وجود ندارد</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- کارت 8: نسبت درآمد به هزینه -->
+        <div class="col-md-6 col-sm-12">
+            <div class="card dashboard-card h-100 border-0 shadow-sm">
+                <div class="card-body p-3 bg-dark">
+                    <h6 class="card-title text-center text-white fw-medium">نسبت درآمد به هزینه (%)</h6>
+                    <div class="d-flex flex-wrap justify-content-around mt-3">
+                        {% for item in income_to_cost_ratio_data %}
+                        <div class="text-center me-2 mb-2">
+                            <span class="badge bg-secondary rounded-pill p-2">{{ item.ratio }}%</span>
+                            <p class="text-white small mt-1">{{ item.jalali_date }}</p>
+                        </div>
+                        {% endfor %}
+                        {% if not income_to_cost_ratio_data or income_to_cost_ratio_data|length == 0 %}
+                        <p class="text-center text-muted mt-3">داده‌ای وجود ندارد</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS سفارشی مدرن جهانی -->
+<style>
+    body {
+        background: #1e1e2f;
+        color: #e0e0e0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .dashboard-card {
+        background: linear-gradient(135deg, #2a2a3d, #3d3d5c);
+        border-radius: 10px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+    .dashboard-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+    .card-body {
+        padding: 1rem;
+    }
+    .card-title {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #b0b0c0;
+        text-transform: uppercase;
+    }
+    .card-text {
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 0;
+    }
+    .text-gradient {
+        background: linear-gradient(135deg, #4e73df, #6f42c1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.6rem;
+        font-weight: 500;
+        transition: transform 0.2s ease;
+    }
+    .badge:hover {
+        transform: scale(1.1);
+    }
+    .progress {
+        background-color: #2a2a3d;
+    }
+    @media (max-width: 576px) {
+        .card-text { font-size: 1.5rem; }
+        .card-title { font-size: 0.8rem; }
+        .card-body { padding: 0.8rem; }
+        .badge { font-size: 0.7rem; padding: 0.2rem 0.5rem; }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>ثبت سرویس جدید</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show mb-3" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">کد اشتراک</label>
+                <input type="text" class="form-control border-primary" name="subscription_code" value="{{ subscription_code or '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">نام</label>
+                <input type="text" class="form-control border-primary" name="first_name" value="{{ first_name or '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">نام خانوادگی</label>
+                <input type="text" class="form-control border-primary" name="last_name" value="{{ last_name or '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">موبایل</label>
+                <input type="text" class="form-control border-primary" name="mobile1" value="{{ mobile1 or '' }}" required pattern="09\d{9}">
+            </div>
+            <div class="col-md-3">
+    <label class="form-label">کد امدادگر</label>
+    <input type="text" class="form-control border-primary" name="rescuer_code" id="rescuer_code" list="rescuer_options" required>
+    <datalist id="rescuer_options">
+        {% for rescuer in rescuers %}
+            <option value="{{ rescuer.rescuer_code }}">{{ rescuer.rescuer_code }} - {{ rescuer.first_name }} {{ rescuer.last_name }}</option>
+        {% endfor %}
+    </datalist>
+</div>
+<div class="col-md-3">
+    <label class="form-label">نام امدادگر</label>
+    <input type="text" class="form-control border-primary" name="rescuer_name" id="rescuer_name" readonly>
+</div>
+<script>
+    document.getElementById('rescuer_code').addEventListener('input', function() {
+        var input = this.value;
+        var options = document.getElementById('rescuer_options').options;
+        for (var i = 0; i < options.length; i++) {
+            if (options[i].value === input) {
+                document.getElementById('rescuer_name').value = options[i].text.split(' - ')[1].trim();
+                break;
+            } else {
+                document.getElementById('rescuer_name').value = '';
+            }
+        }
+    });
+</script>
+            <div class="col-md-3">
+                <label class="form-label">نوع خودرو</label>
+                <input type="text" class="form-control border-primary" name="car_type" value="{{ car_type or '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">زمان درخواست</label>
+                <input type="datetime-local" class="form-control border-primary" name="request_datetime">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">زمان پایان</label>
+                <input type="datetime-local" class="form-control border-primary" name="end_datetime">
+            </div>
+            <div class="col-md-3">
+    <label class="form-label">نوع سرویس</label>
+    <input type="text" class="form-control border-primary" name="service_type">
+</div>
+<div class="col-md-3">
+    <label class="form-label">محل امداد</label>
+    <input type="text" class="form-control border-primary" name="rescue_location">
+</div>
+<div class="col-md-3">
+    <label class="form-label">رضایت‌سنجی</label>
+    <input type="text" class="form-control border-primary" name="satisfaction">
+</div>
+<div class="col-md-3">
+    <label class="form-label">مبلغ پرداختی شرکت</label>
+    <input type="number" class="form-control border-primary" name="company_payment" step="0.01">
+</div>
+<div class="col-md-3">
+    <label class="form-label">مبلغ پرداختی کاربر</label>
+    <input type="number" class="form-control border-primary" name="user_payment" step="0.01">
+</div>
+<div class="col-md-3">
+    <label class="form-label">توضیحات</label>
+    <input type="text" class="form-control border-primary" name="description">
+</div>
+<div class="col-md-3">
+    <label class="form-label">نام اپراتور</label>
+    <input type="text" class="form-control border-primary" name="operator_name">
+</div>
+            <div class="col-12 text-center mt-3">
+                <button type="submit" class="btn btn-primary btn-lg">ثبت سرویس</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

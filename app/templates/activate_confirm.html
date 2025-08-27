@@ -1,0 +1,59 @@
+{% extends "base_customer.html" %}
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h2 class="text-center mb-4">فعال‌سازی کارت اشتراک</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <div class="card mb-4">
+        <div class="card-header">اطلاعات مشتری</div>
+        <div class="card-body">
+            <p><strong>نام:</strong> {{ customer.first_name or 'نامشخص' }}</p>
+            <p><strong>نام خانوادگی:</strong> {{ customer.last_name or 'نامشخص' }}</p>
+            <p><strong>نوع خودرو:</strong> {{ customer.car_type or 'نامشخص' }}</p>
+            <p><strong>استان:</strong> {{ customer.province or 'نامشخص' }}</p>
+            <p><strong>شهر:</strong> {{ customer.city or 'نامشخص' }}</p>
+            <p><strong>آدرس:</strong> {{ customer.address or 'نامشخص' }}</p>
+            <p><strong>تاریخ صدور اشتراک:</strong> {{ customer.shamsi_issue }}</p>
+            <p><strong>تاریخ انقضا اشتراک:</strong> {{ customer.shamsi_expiry }}</p>
+            <p><strong>مبلغ اشتراک:</strong> {{ customer.subscription_amount or '0' }}</p>
+        </div>
+    </div>
+    <form method="POST" class="row g-3">
+        <div class="col-md-6">
+            <label for="subscription_code" class="form-label">کد اشتراک</label>
+            <input type="text" class="form-control border-primary" id="subscription_code" name="subscription_code" required>
+        </div>
+        <div class="col-md-6">
+            <label for="car_model" class="form-label">مدل خودرو</label>
+            <input type="text" class="form-control border-primary" id="car_model" name="car_model" value="{{ customer.car_model or '' }}">
+        </div>
+        <div class="col-md-6">
+            <label for="car_color" class="form-label">رنگ خودرو</label>
+            <input type="text" class="form-control border-primary" id="car_color" name="car_color" value="{{ customer.car_color or '' }}">
+        </div>
+        <div class="col-md-6">
+            <label for="car_plate" class="form-label">پلاک خودرو</label>
+            <input type="text" class="form-control border-primary" id="car_plate" name="car_plate" value="{{ customer.car_plate or '' }}">
+        </div>
+        <div class="col-md-6">
+            <label for="national_code" class="form-label">کد ملی</label>
+            <input type="text" class="form-control border-primary" id="national_code" name="national_code" value="{{ customer.national_code or '' }}">
+        </div>
+        <div class="col-md-6">
+            <label for="mobile_two" class="form-label">موبایل 2</label>
+            <input type="text" class="form-control border-primary" id="mobile_two" name="mobile_two" value="{{ customer.mobile_two or '' }}">
+        </div>
+        <div class="col-12 text-center">
+            <button type="submit" class="btn btn-primary">ثبت و فعال‌سازی</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="container mt-4">
+        <h1>ویرایش تعمیرگاه</h1>
+        <form method="POST" action="{{ url_for('rescuer_garage.edit_garage', id=garage.id) }}">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="garage_code" class="form-label">کد تعمیرگاه</label>
+                    <input type="text" class="form-control" id="garage_code" name="garage_code" value="{{ garage.garage_code }}">
+                </div>
+                <div class="col-md-4">
+                    <label for="name" class="form-label">نام تعمیرگاه</label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{ garage.name }}">
+                </div>
+                <div class="col-md-4">
+                    <label for="last_name" class="form-label">نام خانوادگی</label>
+                    <input type="text" class="form-control" id="last_name" name="last_name" value="{{ garage.last_name }}">
+                </div>
+            </div>
+            <div class="row g-3 mt-3">
+                <div class="col-md-4">
+                    <label for="mobile_one" class="form-label">موبایل 1</label>
+                    <input type="text" class="form-control" id="mobile_one" name="mobile_one" value="{{ garage.mobile_one }}">
+                </div>
+                <div class="col-md-4">
+                    <label for="phone_landline" class="form-label">تلفن ثابت</label>
+                    <input type="text" class="form-control" id="phone_landline" name="phone_landline" value="{{ garage.phone_landline }}">
+                </div>
+                <div class="col-md-4">
+                    <label for="province" class="form-label">استان</label>
+                    <input type="text" class="form-control" id="province" name="province" value="{{ garage.province }}">
+                </div>
+            </div>
+            <div class="row g-3 mt-3">
+                <div class="col-md-4">
+                    <label for="city" class="form-label">شهر</label>
+                    <input type="text" class="form-control" id="city" name="city" value="{{ garage.city }}">
+                </div>
+                <div class="col-md-4">
+                    <label for="address" class="form-label">آدرس</label>
+                    <textarea class="form-control" id="address" name="address">{{ garage.address }}</textarea>
+                </div>
+                <div class="col-md-4">
+                    <label for="specialty" class="form-label">تخصص</label>
+                    <input type="text" class="form-control" id="specialty" name="specialty" value="{{ garage.specialty }}">
+                </div>
+            </div>
+            <div class="row g-3 mt-3">
+                <div class="col-md-4">
+                    <label for="registration_date" class="form-label">تاریخ ثبت</label>
+                    <input type="date" class="form-control" id="registration_date" name="registration_date" value="{{ garage.registration_date.strftime('%Y-%m-%d') }}">
+                </div>
+                <div class="col-md-4">
+                    <label for="status" class="form-label">وضعیت</label>
+                    <select class="form-select" id="status" name="status">
+                        <option value="active" {% if garage.status %}selected{% endif %}>فعال</option>
+                        <option value="inactive" {% if not garage.status %}selected{% endif %}>غیرفعال</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary mt-2">ذخیره</button>
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %}

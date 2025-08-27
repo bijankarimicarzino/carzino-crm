@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>ثبت مشتری جدید</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show mb-3" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST" class="row g-3">
+            <div class="col-md-2">
+                <label class="form-label">شناسه نمایندگی</label>
+                <input type="text" class="form-control border-primary" name="agency_id">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">کد اشتراک</label>
+                <input type="text" class="form-control border-primary" name="subscription_code" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نام بازاریاب</label>
+                <input type="text" class="form-control border-primary" name="marketer_name">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نام</label>
+                <input type="text" class="form-control border-primary" name="first_name" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نام خانوادگی</label>
+                <input type="text" class="form-control border-primary" name="last_name" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">پلاک خودرو</label>
+                <input type="text" class="form-control border-primary" name="car_plate">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نوع خودرو</label>
+                <input type="text" class="form-control border-primary" name="car_type">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">رنگ خودرو</label>
+                <input type="text" class="form-control border-primary" name="car_color">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">مدل خودرو</label>
+                <input type="text" class="form-control border-primary" name="car_model">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">تلفن ثابت</label>
+                <input type="text" class="form-control border-primary" name="phone_landline">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">موبایل یک *</label>
+                <input type="text" class="form-control border-primary" name="mobile_one" required pattern="09\d{9}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">موبایل دو</label>
+                <input type="text" class="form-control border-primary" name="mobile_two">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">استان</label>
+                <input type="text" class="form-control border-primary" name="province">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">شهر</label>
+                <input type="text" class="form-control border-primary" name="city">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">آدرس</label>
+                <textarea class="form-control border-primary" name="address"></textarea>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">تاریخ صدور اشتراک *</label>
+                <input type="date" class="form-control border-primary" name="subscription_issue_date" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">تاریخ انقضا اشتراک *</label>
+                <input type="date" class="form-control border-primary" name="subscription_expiry_date" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">مبلغ اشتراک</label>
+                <input type="number" class="form-control border-primary" name="subscription_amount">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">کد ملی</label>
+                <input type="text" class="form-control border-primary" name="national_code" pattern="\d{10}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نوع طرح</label>
+                <select class="form-select border-primary" name="plan_type">
+                    <option value="رایگان">رایگان</option>
+                    <option value="اقساط">اقساط</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">تمدید</label>
+                <select class="form-select border-primary" name="notes">
+                    <option value="سال اول">سال اول</option>
+                    <option value="سال دوم">سال دوم</option>
+                    <option value="سال سوم">سال سوم</option>
+                    <option value="سال چهارم">سال چهارم</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">لیست سیاه</label>
+                <select class="form-select border-primary" name="blacklist">
+                    <option value="no">خیر</option>
+                    <option value="yes">بله</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">وضعیت اشتراک</label>
+                <select class="form-select border-primary" name="subscription_status">
+                    <option value="active">فعال</option>
+                    <option value="inactive">غیر فعال</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">کد اشتراک قبلی</label>
+                <input type="text" class="form-control border-primary" name="previous_subscription_code">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">ایجاد شده توسط</label>
+                <input type="text" class="form-control border-primary" name="created_by">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">توضیحات</label>
+                <textarea class="form-control border-primary" name="notes"></textarea>
+            </div>
+            <div class="col-12 text-center mt-3">
+                <button type="submit" class="btn btn-primary btn-lg">ثبت مشتری</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

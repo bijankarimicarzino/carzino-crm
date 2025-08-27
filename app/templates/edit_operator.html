@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="container mt-4">
+        <h1>ویرایش اپراتور</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('operator.edit_user', user_id=user.id) }}" class="mb-4">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="username" class="form-label">نام کاربری</label>
+                    <input type="text" class="form-control" id="username" name="username" value="{{ user.username }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="password" class="form-label">رمز عبور (خالی بگذارید برای عدم تغییر)</label>
+                    <input type="password" class="form-control" id="password" name="password">
+                </div>
+                <div class="col-md-4">
+                    <label for="role" class="form-label">نقش</label>
+                    <select class="form-select" id="role" name="role" required>
+                        <option value="operator" {% if user.role == 'operator' %}selected{% endif %}>اپراتور</option>
+                        <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>ادمین</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary mt-4">ذخیره تغییرات</button>
+                </div>
+                <a href="{{ url_for('operator.manage_users') }}" class="btn btn-secondary mt-4">برگشت به مدیریت اپراتور</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

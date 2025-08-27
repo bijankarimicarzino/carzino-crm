@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3>مدیریت مشتریان اقساط</h3>
+    </div>
+    <div class="card-body">
+        <form method="POST" class="mb-4">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <input type="text" name="subscription_code" class="form-control" placeholder="کد اشتراک" value="{{ search_criteria['subscription_code'] }}">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <input type="text" name="first_name" class="form-control" placeholder="نام" value="{{ search_criteria['first_name'] }}">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <input type="text" name="last_name" class="form-control" placeholder="نام خانوادگی" value="{{ search_criteria['last_name'] }}">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <input type="text" name="mobile_one" class="form-control" placeholder="موبایل 1" value="{{ search_criteria['mobile_one'] }}">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">جستجو</button>
+                </div>
+            </div>
+        </form>
+        <form method="POST" action="{{ url_for('customer.manage_installment_customers') }}">
+            <input type="hidden" name="export_excel" value="true">
+            <button type="submit" class="btn btn-success mb-3">خروجی اکسل</button>
+        </form>
+        
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>کد اشتراک</th>
+                        <th>نام</th>
+                        <th>نام خانوادگی</th>
+                        <th>موبایل 1</th>
+                        <th>شهر</th>
+                        <th>آدرس</th>
+                        <th>تاریخ انقضا اشتراک</th>
+                        <th>مبلغ پرداختی</th>
+                        <th>نام بازاریاب</th>
+                        <th>نوع خودرو</th>
+                        <th>تلفن ثابت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for customer in customers %}
+                    <tr>
+                        <td>{{ customer.subscription_code }}</td>
+                        <td>{{ customer.first_name }}</td>
+                        <td>{{ customer.last_name }}</td>
+                        <td>{{ customer.mobile_one }}</td>
+                        <td>{{ customer.city or 'نامشخص' }}</td>
+                        <td>{{ customer.address or 'نامشخص' }}</td>
+                        <td>{{ customer.shamsi_expiry }}</td>
+                        <td>{{ customer.subscription_amount or 0 }}</td>
+                        <td>{{ customer.marketer_name or 'نامشخص' }}</td>
+                        <td>{{ customer.car_type or 'نامشخص' }}</td>
+                        <td>{{ customer.phone_landline or 'نامشخص' }}</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{{ url_for('customer.edit_customer', id=customer.id) }}" class="btn btn-warning btn-sm">ویرایش</a>
+                                <form action="{{ url_for('customer.delete_customer', id=customer.id) }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا مطمئن هستید؟')">حذف</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <!-- صفحه‌بندی -->
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center mt-3">
+        <li class="page-item {% if page == 1 %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('customer.manage_installment_customers', page=page-1, **search_criteria) if page > 1 else '#' }}">قبلی</a>
+        </li>
+        {% for p in range(1, total_pages + 1) %}
+            <li class="page-item {% if p == page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('customer.manage_installment_customers', page=p, **search_criteria) }}">{{ p }}</a>
+            </li>
+        {% endfor %}
+        <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('customer.manage_installment_customers', page=page+1, **search_criteria) if page < total_pages else '#' }}">بعدی</a>
+        </li>
+    </ul>
+</nav>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>ویرایش خدمات</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show mb-3" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST" class="row g-3">
+            <div class="col-md-2">
+                <label class="form-label">کد اشتراک</label>
+                <input type="text" class="form-control border-primary" name="subscription_code" value="{{ service.SubscriptionCode }}" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نام</label>
+                <input type="text" class="form-control border-primary" name="first_name" value="{{ service.FirstName }}" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نام خانوادگی</label>
+                <input type="text" class="form-control border-primary" name="last_name" value="{{ service.LastName }}" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نوع خودرو</label>
+                <input type="text" class="form-control border-primary" name="car_type" value="{{ service.CarType }}" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">موبایل</label>
+                <input type="text" class="form-control border-primary" name="mobile1" value="{{ service.Mobile1 }}" required pattern="09\d{9}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نوع سرویس</label>
+                <input type="text" class="form-control border-primary" name="service_type" value="{{ service.ServiceType }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">محل نجات</label>
+                <input type="text" class="form-control border-primary" name="rescue_location" value="{{ service.RescueLocation }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">زمان درخواست</label>
+                <input type="datetime-local" class="form-control border-primary" name="request_datetime" value="{{ service.RequestDateTime.strftime('%Y-%m-%dT%H:%M') if service.RequestDateTime else '' }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">زمان پایان</label>
+                <input type="datetime-local" class="form-control border-primary" name="end_datetime" value="{{ service.EndDateTime.strftime('%Y-%m-%dT%H:%M') if service.EndDateTime else '' }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">رضایت</label>
+                <input type="text" class="form-control border-primary" name="satisfaction" value="{{ service.Satisfaction or '' }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نام ناجی</label>
+                <input type="text" class="form-control border-primary" name="rescuer_name" value="{{ service.RescuerName }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">پرداخت شرکت</label>
+                <input type="number" class="form-control border-primary" name="company_payment" value="{{ service.CompanyPayment or 0 }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">توضیحات</label>
+                <textarea class="form-control border-primary" name="description">{{ service.Description }}</textarea>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نام اپراتور</label>
+                <input type="text" class="form-control border-primary" name="operator_name" value="{{ service.OperatorName }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">پرداخت کاربر</label>
+                <input type="number" class="form-control border-primary" name="user_payment" value="{{ service.UserPayment or 0 }}">
+            </div>
+            <div class="col-12 text-center mt-3">
+                <button type="submit" class="btn btn-primary btn-lg">ذخیره تغییرات</button>
+                <a href="{{ url_for('search.search_customer') }}" class="btn btn-secondary btn-lg ms-2">بازگشت به صفحه قبل</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

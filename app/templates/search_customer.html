@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>جستجوی مشتری</h1>
+        <form method="POST" class="row g-3 mb-3">
+            <div class="col-md-2">
+                <label class="form-label">کد اشتراک</label>
+                <input type="text" class="form-control border-primary" name="subscription_code">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نام</label>
+                <input type="text" class="form-control border-primary" name="first_name">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">نام خانوادگی</label>
+                <input type="text" class="form-control border-primary" name="last_name">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">تلفن ثابت</label>
+                <input type="text" class="form-control border-primary" name="phone_landline">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">موبایل 1</label>
+                <input type="text" class="form-control border-primary" name="mobile_one">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">موبایل 2</label>
+                <input type="text" class="form-control border-primary" name="mobile_two">
+            </div>
+            <div class="col-12 text-center mt-3">
+                <button type="submit" class="btn btn-primary btn-lg" >جستجو</button>
+            </div>
+        </form>
+        {% if customers %}
+            {% for customer in customers %}
+                <table class="table table-striped mt-3">
+                    <thead class="table-dark">
+                    
+                        <tr>
+                            <th>کد اشتراک</th>
+                            <th>نام</th>
+                            <th>نام خانوادگی</th>
+                            <th>نوع خودرو</th>
+                            <th>موبایل 1</th>
+                            <th>شهر</th>
+                            <th>آدرس</th>
+                            <th>تاریخ انقضا (شمسی)</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ customer.subscription_code }}</td>
+                            <td>{{ customer.first_name }}</td>
+                            <td>{{ customer.last_name }}</td>
+                            <td>{{ customer.car_type }}</td>
+                            <td>{{ customer.mobile_one }}</td>
+                            <td>{{ customer.city }}</td>
+                            <td>{{ customer.address }}</td>
+                            <td>{{ customer.shamsi_expiry }}</td>
+                            <td><a href="{{ url_for('service.add_service') }}?subscription_code={{ customer.subscription_code }}&first_name={{ customer.first_name }}&last_name={{ customer.last_name }}&car_type={{ customer.car_type }}&mobile1={{ customer.mobile_one }}" class="btn btn-success btn-sm">ثبت سرویس</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                {% if customer.services %}
+                    <table class="table table-striped mt-3">
+                        <thead class="table-dark">
+                        
+                            <tr>
+                                <th>کد رهگیری</th>
+                                <th>نوع سرویس</th>
+                                <th>محل نجات</th>
+                                <th>زمان درخواست (شمسی)</th>
+                                <th>زمان پایان (شمسی)</th>
+                                <th>پرداخت شرکت</th>
+                                <th>پرداخت کاربر</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for service in customer.services %}
+                                <tr>
+                                    <td>{{ service.TrackingCode }}</td>
+                                    <td>{{ service.ServiceType or 'نامشخص' }}</td>
+                                    <td>{{ service.RescueLocation or 'نامشخص' }}</td>
+                                    <td>{{ service.shamsi_request }}</td>
+                                    <td>{{ service.shamsi_end }}</td>
+                                    <td>{{ service.CompanyPayment or 0 }}</td>
+                                    <td>{{ service.UserPayment or 0 }}</td>
+                                    <td><a href="{{ url_for('service.edit_service', service_id=service.ServiceID) }}" class="btn btn-warning btn-sm">ویرایش</a></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="text-center mt-3">هیچ خدماتی برای این مشتری ثبت نشده است.</p>
+                {% endif %}
+            {% endfor %}
+            {% if warning %}
+                <div class="alert alert-warning mt-3">{{ warning }}</div>
+            {% endif %}
+        {% else %}
+            <p class="text-center">هیچ مشتری‌ای پیدا نشد.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

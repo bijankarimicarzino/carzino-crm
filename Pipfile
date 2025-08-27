@@ -1,0 +1,22 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+flask = "*"
+flask-sqlalchemy = "*"
+pyodbc = "*"
+pytest = "*"
+black = "*"
+flake8 = "*"
+flask-login = "*"
+flask-bcrypt = "*"
+requests = "*"
+jdatetime = "*"
+pandas = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.10"

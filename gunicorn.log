@@ -1,0 +1,282 @@
+[2025-08-27 00:50:38 +0330] [90105] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 00:50:38 +0330] [90105] [INFO] Listening at: http://0.0.0.0:8000 (90105)
+[2025-08-27 00:50:38 +0330] [90105] [INFO] Using worker: sync
+[2025-08-27 00:50:38 +0330] [90106] [INFO] Booting worker with pid: 90106
+[2025-08-27 00:50:38 +0330] [90107] [INFO] Booting worker with pid: 90107
+[2025-08-27 00:50:38 +0330] [90108] [INFO] Booting worker with pid: 90108
+[2025-08-27 00:50:39 +0330] [90106] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/arbiter.py", line 608, in spawn_worker
+    worker.init_process()
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 135, in init_process
+    self.load_wsgi()
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/app/base.py", line 66, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/util.py", line 423, in import_app
+    app = app(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/app/__init__.py", line 43, in create_app
+    app.register_blueprint(service.bp)
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/scaffold.py", line 47, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/app.py", line 595, in register_blueprint
+    blueprint.register(self, options)
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/blueprints.py", line 335, in register
+    deferred(state)
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/blueprints.py", line 434, in <lambda>
+    lambda s: s.add_url_rule(
+              ^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/scaffold.py", line 47, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/app.py", line 657, in add_url_rule
+    raise AssertionError(
+AssertionError: View function mapping is overwriting an existing endpoint function: service.add_service
+[2025-08-27 00:50:39 +0330] [90106] [INFO] Worker exiting (pid: 90106)
+[2025-08-27 00:50:40 +0330] [90107] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/arbiter.py", line 608, in spawn_worker
+    worker.init_process()
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 135, in init_process
+    self.load_wsgi()
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/app/base.py", line 66, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/util.py", line 423, in import_app
+    app = app(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/app/__init__.py", line 43, in create_app
+    app.register_blueprint(service.bp)
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/scaffold.py", line 47, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/app.py", line 595, in register_blueprint
+    blueprint.register(self, options)
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/blueprints.py", line 335, in register
+    deferred(state)
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/blueprints.py", line 434, in <lambda>
+    lambda s: s.add_url_rule(
+              ^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/scaffold.py", line 47, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/app.py", line 657, in add_url_rule
+    raise AssertionError(
+AssertionError: View function mapping is overwriting an existing endpoint function: service.add_service
+[2025-08-27 00:50:40 +0330] [90107] [INFO] Worker exiting (pid: 90107)
+[2025-08-27 00:50:40 +0330] [90108] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/arbiter.py", line 608, in spawn_worker
+    worker.init_process()
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 135, in init_process
+    self.load_wsgi()
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/app/base.py", line 66, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/gunicorn/util.py", line 423, in import_app
+    app = app(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/app/__init__.py", line 43, in create_app
+    app.register_blueprint(service.bp)
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/scaffold.py", line 47, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/app.py", line 595, in register_blueprint
+    blueprint.register(self, options)
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/blueprints.py", line 335, in register
+    deferred(state)
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/blueprints.py", line 434, in <lambda>
+    lambda s: s.add_url_rule(
+              ^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/scaffold.py", line 47, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/carzino-crm/venv/lib/python3.12/site-packages/flask/sansio/app.py", line 657, in add_url_rule
+    raise AssertionError(
+AssertionError: View function mapping is overwriting an existing endpoint function: service.add_service
+[2025-08-27 00:50:40 +0330] [90108] [INFO] Worker exiting (pid: 90108)
+[2025-08-27 00:50:40 +0330] [90105] [ERROR] Worker (pid:90106) exited with code 3
+[2025-08-27 00:50:40 +0330] [90105] [ERROR] Worker (pid:90108) was sent SIGTERM!
+[2025-08-27 00:50:40 +0330] [90105] [ERROR] Worker (pid:90107) was sent SIGTERM!
+[2025-08-27 00:50:40 +0330] [90105] [ERROR] Shutting down: Master
+[2025-08-27 00:50:40 +0330] [90105] [ERROR] Reason: Worker failed to boot.
+[2025-08-27 00:54:10 +0330] [90161] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 00:54:10 +0330] [90161] [INFO] Listening at: http://0.0.0.0:8000 (90161)
+[2025-08-27 00:54:10 +0330] [90161] [INFO] Using worker: sync
+[2025-08-27 00:54:10 +0330] [90162] [INFO] Booting worker with pid: 90162
+[2025-08-27 00:54:10 +0330] [90163] [INFO] Booting worker with pid: 90163
+[2025-08-27 00:54:10 +0330] [90164] [INFO] Booting worker with pid: 90164
+[2025-08-27 00:54:36 +0330] [90163] [INFO] Worker exiting (pid: 90163)
+[2025-08-27 00:54:36 +0330] [90162] [INFO] Worker exiting (pid: 90162)
+[2025-08-27 00:54:36 +0330] [90161] [INFO] Handling signal: term
+[2025-08-27 00:54:36 +0330] [90164] [INFO] Worker exiting (pid: 90164)
+[2025-08-27 00:54:36 +0330] [90161] [ERROR] Worker (pid:90163) was sent SIGTERM!
+[2025-08-27 00:54:36 +0330] [90161] [ERROR] Worker (pid:90164) was sent SIGTERM!
+[2025-08-27 00:54:36 +0330] [90183] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 00:54:36 +0330] [90183] [INFO] Listening at: http://0.0.0.0:8000 (90183)
+[2025-08-27 00:54:36 +0330] [90183] [INFO] Using worker: sync
+[2025-08-27 00:54:36 +0330] [90184] [INFO] Booting worker with pid: 90184
+[2025-08-27 00:54:36 +0330] [90185] [INFO] Booting worker with pid: 90185
+[2025-08-27 00:54:36 +0330] [90186] [INFO] Booting worker with pid: 90186
+[2025-08-27 00:54:36 +0330] [90161] [INFO] Shutting down: Master
+[2025-08-27 01:22:58 +0330] [90184] [INFO] Worker exiting (pid: 90184)
+[2025-08-27 01:22:58 +0330] [90185] [INFO] Worker exiting (pid: 90185)
+[2025-08-27 01:22:58 +0330] [90183] [INFO] Handling signal: term
+[2025-08-27 01:22:58 +0330] [90186] [INFO] Worker exiting (pid: 90186)
+[2025-08-27 01:22:58 +0330] [90183] [ERROR] Worker (pid:90185) was sent SIGTERM!
+[2025-08-27 01:22:58 +0330] [90183] [ERROR] Worker (pid:90184) was sent SIGTERM!
+[2025-08-27 01:22:58 +0330] [91263] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 01:22:58 +0330] [91263] [INFO] Listening at: http://0.0.0.0:8000 (91263)
+[2025-08-27 01:22:58 +0330] [91263] [INFO] Using worker: sync
+[2025-08-27 01:22:58 +0330] [91264] [INFO] Booting worker with pid: 91264
+[2025-08-27 01:22:58 +0330] [91265] [INFO] Booting worker with pid: 91265
+[2025-08-27 01:22:58 +0330] [90183] [INFO] Shutting down: Master
+[2025-08-27 01:22:58 +0330] [91266] [INFO] Booting worker with pid: 91266
+[2025-08-27 01:27:36 +0330] [91265] [INFO] Worker exiting (pid: 91265)
+[2025-08-27 01:27:36 +0330] [91264] [INFO] Worker exiting (pid: 91264)
+[2025-08-27 01:27:36 +0330] [91263] [INFO] Handling signal: term
+[2025-08-27 01:27:36 +0330] [91266] [INFO] Worker exiting (pid: 91266)
+[2025-08-27 01:27:36 +0330] [91263] [ERROR] Worker (pid:91264) was sent SIGTERM!
+[2025-08-27 01:27:36 +0330] [91263] [ERROR] Worker (pid:91265) was sent SIGTERM!
+[2025-08-27 01:27:36 +0330] [91563] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 01:27:36 +0330] [91563] [INFO] Listening at: http://0.0.0.0:8000 (91563)
+[2025-08-27 01:27:36 +0330] [91563] [INFO] Using worker: sync
+[2025-08-27 01:27:36 +0330] [91564] [INFO] Booting worker with pid: 91564
+[2025-08-27 01:27:36 +0330] [91565] [INFO] Booting worker with pid: 91565
+[2025-08-27 01:27:37 +0330] [91263] [INFO] Shutting down: Master
+[2025-08-27 01:27:37 +0330] [91566] [INFO] Booting worker with pid: 91566
+[2025-08-27 01:44:27 +0330] [91565] [INFO] Worker exiting (pid: 91565)
+[2025-08-27 01:44:27 +0330] [91564] [INFO] Worker exiting (pid: 91564)
+[2025-08-27 01:44:27 +0330] [91563] [INFO] Handling signal: term
+[2025-08-27 01:44:27 +0330] [91566] [INFO] Worker exiting (pid: 91566)
+[2025-08-27 01:44:27 +0330] [91563] [ERROR] Worker (pid:91565) was sent SIGTERM!
+[2025-08-27 01:44:27 +0330] [91563] [ERROR] Worker (pid:91564) was sent SIGTERM!
+[2025-08-27 01:44:27 +0330] [92557] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 01:44:27 +0330] [92557] [INFO] Listening at: http://0.0.0.0:8000 (92557)
+[2025-08-27 01:44:27 +0330] [92557] [INFO] Using worker: sync
+[2025-08-27 01:44:27 +0330] [92558] [INFO] Booting worker with pid: 92558
+[2025-08-27 01:44:27 +0330] [92559] [INFO] Booting worker with pid: 92559
+[2025-08-27 01:44:27 +0330] [91563] [INFO] Shutting down: Master
+[2025-08-27 01:44:27 +0330] [92560] [INFO] Booting worker with pid: 92560
+[2025-08-27 11:21:38 +0330] [92558] [INFO] Worker exiting (pid: 92558)
+[2025-08-27 11:21:38 +0330] [92560] [INFO] Worker exiting (pid: 92560)
+[2025-08-27 11:21:38 +0330] [92559] [INFO] Worker exiting (pid: 92559)
+[2025-08-27 11:21:38 +0330] [92557] [INFO] Handling signal: term
+[2025-08-27 11:21:38 +0330] [92557] [ERROR] Worker (pid:92560) was sent SIGTERM!
+[2025-08-27 11:21:38 +0330] [92557] [ERROR] Worker (pid:92559) was sent SIGTERM!
+[2025-08-27 11:21:38 +0330] [105238] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 11:21:38 +0330] [105238] [INFO] Listening at: http://0.0.0.0:8000 (105238)
+[2025-08-27 11:21:38 +0330] [105238] [INFO] Using worker: sync
+[2025-08-27 11:21:38 +0330] [105239] [INFO] Booting worker with pid: 105239
+[2025-08-27 11:21:38 +0330] [105240] [INFO] Booting worker with pid: 105240
+[2025-08-27 11:21:38 +0330] [92557] [INFO] Shutting down: Master
+[2025-08-27 11:21:38 +0330] [105241] [INFO] Booting worker with pid: 105241
+[2025-08-27 12:07:17 +0330] [105240] [INFO] Worker exiting (pid: 105240)
+[2025-08-27 12:07:17 +0330] [105239] [INFO] Worker exiting (pid: 105239)
+[2025-08-27 12:07:17 +0330] [105238] [INFO] Handling signal: term
+[2025-08-27 12:07:17 +0330] [105241] [INFO] Worker exiting (pid: 105241)
+[2025-08-27 12:07:18 +0330] [105638] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 12:07:18 +0330] [105638] [INFO] Listening at: http://0.0.0.0:8000 (105638)
+[2025-08-27 12:07:18 +0330] [105638] [INFO] Using worker: sync
+[2025-08-27 12:07:18 +0330] [105642] [INFO] Booting worker with pid: 105642
+[2025-08-27 12:07:18 +0330] [105644] [INFO] Booting worker with pid: 105644
+[2025-08-27 12:07:18 +0330] [105645] [INFO] Booting worker with pid: 105645
+[2025-08-27 12:07:18 +0330] [105238] [INFO] Shutting down: Master
+[2025-08-27 12:54:07 +0330] [105642] [INFO] Worker exiting (pid: 105642)
+[2025-08-27 12:54:07 +0330] [105644] [INFO] Worker exiting (pid: 105644)
+[2025-08-27 12:54:07 +0330] [105638] [INFO] Handling signal: term
+[2025-08-27 12:54:07 +0330] [105645] [INFO] Worker exiting (pid: 105645)
+[2025-08-27 12:54:07 +0330] [105638] [ERROR] Worker (pid:105642) was sent SIGTERM!
+[2025-08-27 12:54:07 +0330] [105638] [ERROR] Worker (pid:105644) was sent SIGTERM!
+[2025-08-27 12:54:07 +0330] [107231] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 12:54:07 +0330] [107231] [INFO] Listening at: http://0.0.0.0:8000 (107231)
+[2025-08-27 12:54:07 +0330] [107231] [INFO] Using worker: sync
+[2025-08-27 12:54:07 +0330] [107232] [INFO] Booting worker with pid: 107232
+[2025-08-27 12:54:07 +0330] [107233] [INFO] Booting worker with pid: 107233
+[2025-08-27 12:54:07 +0330] [107234] [INFO] Booting worker with pid: 107234
+[2025-08-27 12:54:07 +0330] [105638] [INFO] Shutting down: Master
+[2025-08-27 13:25:31 +0330] [107233] [INFO] Worker exiting (pid: 107233)
+[2025-08-27 13:25:31 +0330] [107232] [INFO] Worker exiting (pid: 107232)
+[2025-08-27 13:25:31 +0330] [107231] [INFO] Handling signal: term
+[2025-08-27 13:25:31 +0330] [107234] [INFO] Worker exiting (pid: 107234)
+[2025-08-27 13:25:31 +0330] [107231] [ERROR] Worker (pid:107233) was sent SIGTERM!
+[2025-08-27 13:25:31 +0330] [107231] [ERROR] Worker (pid:107234) was sent SIGTERM!
+[2025-08-27 13:25:31 +0330] [107231] [ERROR] Worker (pid:107232) was sent SIGTERM!
+[2025-08-27 13:25:31 +0330] [107231] [INFO] Shutting down: Master
+[2025-08-27 13:25:31 +0330] [107638] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 13:25:31 +0330] [107638] [INFO] Listening at: http://0.0.0.0:8000 (107638)
+[2025-08-27 13:25:31 +0330] [107638] [INFO] Using worker: sync
+[2025-08-27 13:25:31 +0330] [107639] [INFO] Booting worker with pid: 107639
+[2025-08-27 13:25:31 +0330] [107640] [INFO] Booting worker with pid: 107640
+[2025-08-27 13:25:31 +0330] [107641] [INFO] Booting worker with pid: 107641
+[2025-08-27 13:45:19 +0330] [107640] [INFO] Worker exiting (pid: 107640)
+[2025-08-27 13:45:19 +0330] [107639] [INFO] Worker exiting (pid: 107639)
+[2025-08-27 13:45:19 +0330] [107638] [INFO] Handling signal: term
+[2025-08-27 13:45:19 +0330] [107641] [INFO] Worker exiting (pid: 107641)
+[2025-08-27 13:45:19 +0330] [107638] [ERROR] Worker (pid:107640) was sent SIGTERM!
+[2025-08-27 13:45:19 +0330] [107893] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 13:45:19 +0330] [107893] [INFO] Listening at: http://0.0.0.0:8000 (107893)
+[2025-08-27 13:45:19 +0330] [107893] [INFO] Using worker: sync
+[2025-08-27 13:45:19 +0330] [107894] [INFO] Booting worker with pid: 107894
+[2025-08-27 13:45:19 +0330] [107895] [INFO] Booting worker with pid: 107895
+[2025-08-27 13:45:19 +0330] [107896] [INFO] Booting worker with pid: 107896
+[2025-08-27 13:45:19 +0330] [107638] [INFO] Shutting down: Master
+[2025-08-27 13:53:02 +0330] [107895] [INFO] Worker exiting (pid: 107895)
+[2025-08-27 13:53:02 +0330] [107894] [INFO] Worker exiting (pid: 107894)
+[2025-08-27 13:53:02 +0330] [107893] [INFO] Handling signal: term
+[2025-08-27 13:53:02 +0330] [107896] [INFO] Worker exiting (pid: 107896)
+[2025-08-27 13:53:02 +0330] [107893] [ERROR] Worker (pid:107895) was sent SIGTERM!
+[2025-08-27 13:53:02 +0330] [108025] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 13:53:02 +0330] [108025] [INFO] Listening at: http://0.0.0.0:8000 (108025)
+[2025-08-27 13:53:02 +0330] [108025] [INFO] Using worker: sync
+[2025-08-27 13:53:02 +0330] [108026] [INFO] Booting worker with pid: 108026
+[2025-08-27 13:53:03 +0330] [108027] [INFO] Booting worker with pid: 108027
+[2025-08-27 13:53:03 +0330] [108028] [INFO] Booting worker with pid: 108028
+[2025-08-27 13:53:03 +0330] [107893] [INFO] Shutting down: Master
+[2025-08-27 13:56:19 +0330] [108027] [INFO] Worker exiting (pid: 108027)
+[2025-08-27 13:56:19 +0330] [108025] [INFO] Handling signal: term
+[2025-08-27 13:56:19 +0330] [108026] [INFO] Worker exiting (pid: 108026)
+[2025-08-27 13:56:19 +0330] [108028] [INFO] Worker exiting (pid: 108028)
+[2025-08-27 13:56:19 +0330] [108025] [ERROR] Worker (pid:108027) was sent SIGTERM!
+[2025-08-27 13:56:19 +0330] [108126] [INFO] Starting gunicorn 23.0.0
+[2025-08-27 13:56:19 +0330] [108126] [INFO] Listening at: http://0.0.0.0:8000 (108126)
+[2025-08-27 13:56:19 +0330] [108126] [INFO] Using worker: sync
+[2025-08-27 13:56:19 +0330] [108127] [INFO] Booting worker with pid: 108127
+[2025-08-27 13:56:19 +0330] [108128] [INFO] Booting worker with pid: 108128
+[2025-08-27 13:56:19 +0330] [108129] [INFO] Booting worker with pid: 108129
+[2025-08-27 13:56:19 +0330] [108025] [INFO] Shutting down: Master

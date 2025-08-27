@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کارزینو - CRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="sidebar" id="sidebar" style="overflow-y: auto; max-height: 100vh;">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png.png') }}" alt="Logo" class="logo">
+            <div class="company-name">کارزینو</div>
+        </div>
+        <ul class="nav flex-column">
+    {% if current_user.is_authenticated %}
+        {% if current_user.role == 'admin' %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('main.index') }}">صفحه اصلی</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('search.search_customer') }}">جستجوی مشتری</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">ثبت و مدیریت کاربر ▶</a>
+                <ul class="nav flex-column submenu" id="user-submenu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('customer.add_customer') }}">ثبت مشتری جدید</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('customer.manage_users') }}">مدیریت کاربران</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('customer.manage_installment_customers') }}">مشتریان اقساط</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('operator.manage_users') }}">مدیریت اپراتورها</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">ثبت و مدیریت خدمات ▶</a>
+                <ul class="nav flex-column submenu" id="service-submenu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('search.search_customer') }}">ثبت خدمات جدید</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('service.manage_services') }}">مدیریت خدمات</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">مدیریت نمایندگی ▶</a>
+                <ul class="nav flex-column submenu" id="rescuer-garage-submenu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('rescuer_garage.register') }}">ثبت امدادگر و تعمیرگاه</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('rescuer_garage.manage_rescuers') }}">مدیریت امدادگر</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('rescuer_garage.manage_garages') }}">مدیریت تعمیرگاه</a>
+                    </li>
+                </ul>
+            </li>
+        {% elif current_user.role == 'operator' %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('operator.operator_dashboard') }}">داشبورد اپراتور</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('search.search_customer') }}">جستجوی مشتری</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('customer.add_customer') }}">ثبت مشتری جدید</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('service.manage_services') }}">مدیریت خدمات</a>
+            </li>
+        {% endif %}
+        <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('auth.logout') }}">خروج</a>
+        </li>
+    {% else %}
+        <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('auth.login') }}">ورود</a>
+        </li>
+    {% endif %}
+</ul>
+    
+        <div class="datetime" id="datetime"></div>
+        <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    </div>
+    <div class="main-content" id="main-content">
+        <button class="mobile-toggle-btn" onclick="toggleSidebar()">☰</button>
+        <div class="container mt-4">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            document.getElementById('main-content').classList.toggle('collapsed');
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            document.getElementById('datetime').innerText = now.toLocaleString('fa-IR', options);
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        function toggleSubmenu(submenuId) {
+            var submenu = document.getElementById(submenuId);
+            if (submenu) {
+                submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        document.querySelectorAll('.nav-item > a').forEach(item => {
+            if (item.nextElementSibling && item.nextElementSibling.classList.contains('submenu')) {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var submenuId = item.nextElementSibling.id;
+                    toggleSubmenu(submenuId);
+                });
+            }
+        });
+    </script>
+    <style>
+        .submenu {
+            display: none;
+            padding-right: 20px;
+        }
+        .nav-item:hover .submenu {
+            display: none; /* غیرفعال کردن نمایش با هورور */
+        }
+        .nav-link {
+            padding: 10px 15px;
+        }
+        .mobile-toggle-btn {
+            display: none;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        @media (max-width: 768px) {
+            .sidebar.collapsed {
+                transform: translateX(100%);
+            }
+            .main-content.collapsed {
+                margin-right: 0;
+            }
+            .mobile-toggle-btn {
+                display: block;
+            }
+            .sidebar.collapsed ~ .main-content .mobile-toggle-btn {
+                display: block;
+            }
+        }
+    </style>
+</body>
+</html>

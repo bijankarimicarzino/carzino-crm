@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="container mt-4">
+        <h1 class="mb-4 text-center fw-bold">پنل اپراتور کارزینو</h1>
+        <p class="text-center mb-5 text-muted">به داشبورد اپراتور خوش آمدید! از منوی سمت راست گزینه مورد نظر خود را انتخاب کنید.</p>
+
+        <!-- کارت‌های داشبورد -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card h-100 border-0">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people-fill display-4 icon-primary"></i>
+                        <h5 class="card-title mt-3">تعداد کل مشتری‌ها</h5>
+                        <p class="card-text display-5 fw-bold text-gradient">{{ total_customers }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card h-100 border-0">
+                    <div class="card-body text-center">
+                        <i class="bi bi-tools display-4 icon-success"></i>
+                        <h5 class="card-title mt-3">تعداد کل سرویس‌های ثبت‌شده</h5>
+                        <p class="card-text display-5 fw-bold text-gradient">{{ total_services }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card h-100 border-0">
+                    <div class="card-body text-center">
+                        <i class="bi bi-hourglass-split display-4 icon-danger"></i>
+                        <h5 class="card-title mt-3">تعداد کل مشتریان منقضی‌شده</h5>
+                        <p class="card-text display-5 fw-bold text-gradient">{{ expired_customers }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card h-100 border-0">
+                    <div class="card-body text-center">
+                        <i class="bi bi-wallet2 display-4 icon-warning"></i>
+                        <h5 class="card-title mt-3">تعداد کل مشتریان اقساط</h5>
+                        <p class="card-text display-5 fw-bold text-gradient">{{ installment_customers }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CSS سفارشی (همون سبک داشبورد اصلی) -->
+    <style>
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dashboard-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+        }
+        .card-body {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+            border-radius: 15px;
+            padding: 2rem;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .card-text {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .icon-primary { background: linear-gradient(135deg, #0d6efd, #6610f2); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .icon-success { background: linear-gradient(135deg, #198754, #20c997); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .icon-danger { background: linear-gradient(135deg, #dc3545, #fd7e14); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .icon-warning { background: linear-gradient(135deg, #ffc107, #ff8c00); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        @media (max-width: 576px) {
+            .card-text { font-size: 2rem; }
+            .card-title { font-size: 1.1rem; }
+            .card-body { padding: 1.5rem; }
+        }
+    </style>
+{% endblock %}
