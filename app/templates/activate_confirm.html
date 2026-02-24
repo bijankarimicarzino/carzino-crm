@@ -1,59 +1,374 @@
 {% extends "base_customer.html" %}
 {% block content %}
-<div class="card shadow-sm p-4">
-    <h2 class="text-center mb-4">فعال‌سازی کارت اشتراک</h2>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            {% for category, message in messages %}
-                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h2 class="mb-0">
+                        <i class="fas fa-id-card me-2"></i>
+                        اطلاعات کارت اشتراک
+                    </h2>
                 </div>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
-    <div class="card mb-4">
-        <div class="card-header">اطلاعات مشتری</div>
-        <div class="card-body">
-            <p><strong>نام:</strong> {{ customer.first_name or 'نامشخص' }}</p>
-            <p><strong>نام خانوادگی:</strong> {{ customer.last_name or 'نامشخص' }}</p>
-            <p><strong>نوع خودرو:</strong> {{ customer.car_type or 'نامشخص' }}</p>
-            <p><strong>استان:</strong> {{ customer.province or 'نامشخص' }}</p>
-            <p><strong>شهر:</strong> {{ customer.city or 'نامشخص' }}</p>
-            <p><strong>آدرس:</strong> {{ customer.address or 'نامشخص' }}</p>
-            <p><strong>تاریخ صدور اشتراک:</strong> {{ customer.shamsi_issue }}</p>
-            <p><strong>تاریخ انقضا اشتراک:</strong> {{ customer.shamsi_expiry }}</p>
-            <p><strong>مبلغ اشتراک:</strong> {{ customer.subscription_amount or '0' }}</p>
+                
+                <!-- نمایش پیغام‌های flash -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show m-3" role="alert">
+                                <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-triangle' }} me-2"></i>
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="card-body p-4">
+                    <!-- اطلاعات مشتری - همیشه نمایش داده میشه -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="text-primary mb-3 border-bottom pb-2">
+                                <i class="fas fa-user me-2"></i>
+                                اطلاعات مشتری
+                            </h4>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <!-- ستون اول -->
+                        <div class="col-md-6">
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">نام:</label>
+                                <div class="info-value bg-light p-2 rounded">{{ customer.first_name or 'نامشخص' }}</div>
+                            </div>
+                            
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">نام خانوادگی:</label>
+                                <div class="info-value bg-light p-2 rounded">{{ customer.last_name or 'نامشخص' }}</div>
+                            </div>
+                            
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">شماره موبایل:</label>
+                                <div class="info-value bg-light p-2 rounded">{{ customer.mobile_one or 'نامشخص' }}</div>
+                            </div>
+                            
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">نوع خودرو:</label>
+                                <div class="info-value bg-light p-2 rounded">{{ customer.car_type or 'نامشخص' }}</div>
+                            </div>
+                            
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">استان:</label>
+                                <div class="info-value bg-light p-2 rounded">{{ customer.province or 'نامشخص' }}</div>
+                            </div>
+                            
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">شهر:</label>
+                                <div class="info-value bg-light p-2 rounded">{{ customer.city or 'نامشخص' }}</div>
+                            </div>
+                        </div>
+                        
+                        <!-- ستون دوم -->
+                        <div class="col-md-6">
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">آدرس:</label>
+                                <div class="info-value bg-light p-2 rounded">{{ customer.address or 'نامشخص' }}</div>
+                            </div>
+                            
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">کد اشتراک:</label>
+                                {% if form_completed %}
+                                    <div class="info-value bg-success bg-opacity-10 p-2 rounded border border-success">
+                                        <strong class="text-success">{{ customer.subscription_code }}</strong>
+                                    </div>
+                                {% else %}
+                                    <div class="info-value bg-light p-2 rounded">
+                                        <span class="text-muted">منتظر تکمیل اطلاعات توسط شما</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">تاریخ صدور اشتراک:</label>
+                                <div class="info-value bg-info bg-opacity-10 p-2 rounded border border-info">
+                                    <strong class="text-info">{{ customer.shamsi_issue if customer.shamsi_issue else 'نامشخص' }}</strong>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">تاریخ انقضا اشتراک:</label>
+                                <div class="info-value bg-warning bg-opacity-10 p-2 rounded border border-warning">
+                                    <strong class="text-warning">{{ customer.shamsi_expiry if customer.shamsi_expiry else 'نامشخص' }}</strong>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item mb-3">
+                                <label class="form-label fw-bold text-secondary">مبلغ اشتراک:</label>
+                                <div class="info-value bg-primary bg-opacity-10 p-2 rounded border border-primary">
+                                    <strong class="text-primary">{{ '{:,}'.format(customer.subscription_amount|int) if customer.subscription_amount else '0' }} تومان</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- فرم اطلاعات تکمیلی -->
+                    {% if not form_completed %}
+                        <!-- اگر کاربر اطلاعات تکمیلی رو وارد نکرده، فرم رو نمایش بده -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h4 class="text-warning mb-3 border-bottom pb-2">
+                                    <i class="fas fa-edit me-2"></i>
+                                    تکمیل اطلاعات اشتراک
+                                </h4>
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    لطفاً کد اشتراک خود را وارد کرده و اطلاعات زیر را تکمیل کنید.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <form method="POST" id="activationForm">
+                            <div class="row">
+                                <!-- ستون اول فرم -->
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="subscription_code" class="form-label fw-bold">
+                                            <i class="fas fa-barcode me-1"></i>
+                                            کد اشتراک <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control form-control-lg" 
+                                               id="subscription_code" name="subscription_code" 
+                                               placeholder="کد اشتراک خود را وارد کنید" required>
+                                        <small class="text-muted">کد اشتراک که از طرف سیستم به شما ارائه شده است</small>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="car_model" class="form-label fw-bold">
+                                            <i class="fas fa-car me-1"></i>
+                                            مدل خودرو
+                                        </label>
+                                        <input type="text" class="form-control" 
+                                               id="car_model" name="car_model" 
+                                               placeholder="مثل: 1404-1400-1398" 
+                                               value="{{ customer.car_model or '' }}">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="car_color" class="form-label fw-bold">
+                                            <i class="fas fa-palette me-1"></i>
+                                            رنگ خودرو
+                                        </label>
+                                        <input type="text" class="form-control" 
+                                               id="car_color" name="car_color" 
+                                               placeholder="مثل: سفید، آبی" 
+                                               value="{{ customer.car_color or '' }}">
+                                    </div>
+                                </div>
+                                
+                                <!-- ستون دوم فرم -->
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="car_plate" class="form-label fw-bold">
+                                            <i class="fas fa-id-badge me-1"></i>
+                                            پلاک خودرو
+                                        </label>
+                                        <input type="text" class="form-control" 
+                                               id="car_plate" name="car_plate" 
+                                               placeholder="مثل: 12ج123-45" 
+                                               value="{{ customer.car_plate or '' }}">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="national_code" class="form-label fw-bold">
+                                            <i class="fas fa-id-card me-1"></i>
+                                            کد ملی
+                                        </label>
+                                        <input type="text" class="form-control" 
+                                               id="national_code" name="national_code" 
+                                               placeholder="کد ملی 10 رقمی" 
+                                               pattern="[0-9]{10}" 
+                                               maxlength="10" 
+                                               value="{{ customer.national_code or '' }}">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="mobile_two" class="form-label fw-bold">
+                                            <i class="fas fa-mobile-alt me-1"></i>
+                                            موبایل دوم (اختیاری)
+                                        </label>
+                                        <input type="text" class="form-control" 
+                                               id="mobile_two" name="mobile_two" 
+                                               placeholder="09xxxxxxxxx" 
+                                               pattern="09[0-9]{9}" 
+                                               maxlength="11" 
+                                               value="{{ customer.mobile_two or '' }}">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- دکمه‌های عملیات -->
+                            <div class="row mt-4">
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-success btn-lg me-3" id="submitBtn">
+                                        <i class="fas fa-check-circle me-2"></i>
+                                        تأیید و ثبت اطلاعات
+                                    </button>
+                                    <a href="https://www.carzino.ir" class="btn btn-outline-secondary btn-lg" target="_blank">
+                                        <i class="fas fa-sign-out-alt me-2"></i>
+                                        خروج
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                        
+                    {% else %}
+                        <!-- اگر اطلاعات تکمیل شده، پیغام موفقیت و اطلاعات کامل رو نمایش بده -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="alert alert-success text-center py-4 mb-4">
+                                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                                    <h3 class="text-success mb-2">اطلاعات با موفقیت تکمیل شد!</h3>
+                                    <p class="mb-0 fs-5">اطلاعات تکمیلی شما با موفقیت در سیستم ثبت گردید.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- نمایش اطلاعات تکمیلی ثبت شده -->
+                        {% if customer.car_model or customer.car_color or customer.car_plate or customer.national_code or customer.mobile_two %}
+                        <div class="row">
+                            <div class="col-12">
+                                <h4 class="text-success mb-3 border-bottom pb-2">
+                                    <i class="fas fa-check-double me-2"></i>
+                                    اطلاعات تکمیلی ثبت شده
+                                </h4>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                {% if customer.car_model %}
+                                <div class="info-item mb-3">
+                                    <label class="form-label fw-bold text-secondary">مدل خودرو:</label>
+                                    <div class="info-value bg-success bg-opacity-10 p-2 rounded border border-success">{{ customer.car_model }}</div>
+                                </div>
+                                {% endif %}
+                                
+                                {% if customer.car_color %}
+                                <div class="info-item mb-3">
+                                    <label class="form-label fw-bold text-secondary">رنگ خودرو:</label>
+                                    <div class="info-value bg-success bg-opacity-10 p-2 rounded border border-success">{{ customer.car_color }}</div>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6">
+                                {% if customer.car_plate %}
+                                <div class="info-item mb-3">
+                                    <label class="form-label fw-bold text-secondary">پلاک خودرو:</label>
+                                    <div class="info-value bg-success bg-opacity-10 p-2 rounded border border-success">{{ customer.car_plate }}</div>
+                                </div>
+                                {% endif %}
+                                
+                                {% if customer.national_code %}
+                                <div class="info-item mb-3">
+                                    <label class="form-label fw-bold text-secondary">کد ملی:</label>
+                                    <div class="info-value bg-success bg-opacity-10 p-2 rounded border border-success">{{ customer.national_code }}</div>
+                                </div>
+                                {% endif %}
+                                
+                                {% if customer.mobile_two %}
+                                <div class="info-item mb-3">
+                                    <label class="form-label fw-bold text-secondary">موبایل دوم:</label>
+                                    <div class="info-value bg-success bg-opacity-10 p-2 rounded border border-success">{{ customer.mobile_two }}</div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- دکمه خروج -->
+                        <div class="row">
+                            <div class="col-12 text-center">
+                                <a href="https://www.carzino.ir" class="btn btn-primary btn-lg" target="_blank">
+                                    <i class="fas fa-sign-out-alt me-2"></i>
+                                    خروج
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
         </div>
     </div>
-    <form method="POST" class="row g-3">
-        <div class="col-md-6">
-            <label for="subscription_code" class="form-label">کد اشتراک</label>
-            <input type="text" class="form-control border-primary" id="subscription_code" name="subscription_code" required>
-        </div>
-        <div class="col-md-6">
-            <label for="car_model" class="form-label">مدل خودرو</label>
-            <input type="text" class="form-control border-primary" id="car_model" name="car_model" value="{{ customer.car_model or '' }}">
-        </div>
-        <div class="col-md-6">
-            <label for="car_color" class="form-label">رنگ خودرو</label>
-            <input type="text" class="form-control border-primary" id="car_color" name="car_color" value="{{ customer.car_color or '' }}">
-        </div>
-        <div class="col-md-6">
-            <label for="car_plate" class="form-label">پلاک خودرو</label>
-            <input type="text" class="form-control border-primary" id="car_plate" name="car_plate" value="{{ customer.car_plate or '' }}">
-        </div>
-        <div class="col-md-6">
-            <label for="national_code" class="form-label">کد ملی</label>
-            <input type="text" class="form-control border-primary" id="national_code" name="national_code" value="{{ customer.national_code or '' }}">
-        </div>
-        <div class="col-md-6">
-            <label for="mobile_two" class="form-label">موبایل 2</label>
-            <input type="text" class="form-control border-primary" id="mobile_two" name="mobile_two" value="{{ customer.mobile_two or '' }}">
-        </div>
-        <div class="col-12 text-center">
-            <button type="submit" class="btn btn-primary">ثبت و فعال‌سازی</button>
-        </div>
-    </form>
 </div>
+
+<style>
+.info-item {
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-2px);
+}
+
+.info-value {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #e0e0e0;
+}
+
+.card {
+    border-radius: 15px;
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.alert {
+    border-radius: 10px;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // اعتبارسنجی کد ملی
+    const nationalCodeInput = document.getElementById('national_code');
+    if (nationalCodeInput) {
+        nationalCodeInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    }
+    
+    // اعتبارسنجی موبایل دوم
+    const mobileInput = document.getElementById('mobile_two');
+    if (mobileInput) {
+        mobileInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    }
+    
+    // جلوگیری از ارسال مجدد فرم
+    const form = document.getElementById('activationForm');
+    if (form) {
+        form.addEventListener('submit', function() {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>در حال ثبت...';
+        });
+    }
+});
+</script>
 {% endblock %}

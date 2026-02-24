@@ -16,7 +16,8 @@ import random
 import string
 import requests
 
-bp = Blueprint("customer", __name__, url_prefix="/customer")
+bp = Blueprint('customer', __name__)
+
 
 # تنظیمات توکن
 def generate_token(mobile_one):
@@ -135,38 +136,13 @@ def activate_confirm(token):
     if not mobile_one:
         flash("لینک فعال‌سازی نامعتبر یا منقضی شده است.", "danger")
         return redirect(url_for("customer.activate"))
+    
     customer = Customer.query.filter_by(mobile_one=mobile_one).first()
     if not customer:
         flash("مشتری یافت نشد.", "danger")
         return redirect(url_for("customer.activate"))
-    if request.method == "POST":
-        subscription_code = request.form.get("subscription_code", "").strip()
-        if not subscription_code:
-            flash("کد اشتراک اجباری است.", "danger")
-            return render_template("activate_confirm.html", customer=customer)
-        existing_customer = Customer.query.filter(
-            Customer.subscription_code == subscription_code,
-            Customer.id != customer.id
-        ).first()
-        if existing_customer:
-            flash("کد اشتراک قبلاً ثبت شده است.", "danger")
-            return render_template("activate_confirm.html", customer=customer)
-        customer.subscription_code = subscription_code
-        customer.car_model = request.form.get("car_model", "").strip() or None
-        customer.car_color = request.form.get("car_color", "").strip() or None
-        customer.car_plate = request.form.get("car_plate", "").strip() or None
-        customer.national_code = request.form.get("national_code", "").strip() or None
-        customer.mobile_two = request.form.get("mobile_two", "").strip() or None
-        customer.updated_at = datetime.now()
-        try:
-            db.session.commit()
-            flash("کارت اشتراک با موفقیت فعال شد.", "success")
-            return render_template("activate_confirm.html", customer=customer)
-        except Exception as e:
-            db.session.rollback()
-            flash(f"خطا در فعال‌سازی: {str(e)}", "danger")
-            return render_template("activate_confirm.html", customer=customer)
-    # تبدیل تاریخ‌ها به شمسی
+    
+    # تبدیل تاریخ‌ها به شمسی - همیشه انجام بده
     customer.shamsi_issue = (
         jdatetime.datetime.fromgregorian(datetime=customer.subscription_issue_date).strftime('%Y/%m/%d')
         if customer.subscription_issue_date else "نامشخص"
@@ -175,7 +151,79 @@ def activate_confirm(token):
         jdatetime.datetime.fromgregorian(datetime=customer.subscription_expiry_date).strftime('%Y/%m/%d')
         if customer.subscription_expiry_date else "نامشخص"
     )
-    return render_template("activate_confirm.html", customer=customer)
+    
+    # بررسی اینکه آیا کاربر اطلاعات تکمیلی رو قبلاً وارد کرده یا نه
+    # اگر هر کدام از فیلدهای تکمیلی مقدار داشته باشند، یعنی کاربر قبلاً فرم رو ثبت کرده
+    customer_has_completed = bool(
+        customer.car_model or 
+        customer.car_color or 
+        customer.car_plate or 
+        customer.national_code or 
+        customer.mobile_two
+    )
+    
+    # اگر کاربر قبلاً اطلاعات تکمیلی رو وارد کرده، فقط نمایش بده
+    if customer_has_completed:
+        flash("اطلاعات شما قبلاً تکمیل و ثبت شده است.", "info")
+        return render_template("activate_confirm.html", customer=customer, form_completed=True)
+    
+    # اگر درخواست POST باشه و کاربر اطلاعات تکمیلی رو نداده باشه
+    if request.method == "POST":
+        subscription_code_input = request.form.get("subscription_code", "").strip()
+        
+        if not subscription_code_input:
+            flash("کد اشتراک اجباری است.", "danger")
+            return render_template("activate_confirm.html", customer=customer, form_completed=False)
+        
+        # حذف شرط مقایسه کد اشتراک - کاربر می‌تواند هر کدی وارد کند
+        # کد وارد شده توسط کاربر جایگزین کد قبلی می‌شود
+        
+        try:
+            # به‌روزرسانی کد اشتراک با کد وارد شده توسط کاربر
+            customer.subscription_code = subscription_code_input
+            
+            # ثبت اطلاعات تکمیلی
+            customer.car_model = request.form.get("car_model", "").strip() or None
+            customer.car_color = request.form.get("car_color", "").strip() or None
+            customer.car_plate = request.form.get("car_plate", "").strip() or None
+            customer.national_code = request.form.get("national_code", "").strip() or None
+            customer.mobile_two = request.form.get("mobile_two", "").strip() or None
+            customer.updated_at = datetime.now()
+            
+            # اعتبارسنجی کد ملی
+            if customer.national_code and not re.match(r'^\d{10}$', customer.national_code):
+                flash("کد ملی باید 10 رقم باشد.", "danger")
+                return render_template("activate_confirm.html", customer=customer, form_completed=False)
+            
+            # اعتبارسنجی موبایل دوم
+            if customer.mobile_two and not re.match(r'^09\d{9}$', customer.mobile_two):
+                flash("شماره موبایل دوم باید با 09 شروع شده و 11 رقم باشد.", "danger")
+                return render_template("activate_confirm.html", customer=customer, form_completed=False)
+            
+            db.session.commit()
+            
+            # تبدیل مجدد تاریخ‌ها بعد از ثبت
+            customer.shamsi_issue = (
+                jdatetime.datetime.fromgregorian(datetime=customer.subscription_issue_date).strftime('%Y/%m/%d')
+                if customer.subscription_issue_date else "نامشخص"
+            )
+            customer.shamsi_expiry = (
+                jdatetime.datetime.fromgregorian(datetime=customer.subscription_expiry_date).strftime('%Y/%m/%d')
+                if customer.subscription_expiry_date else "نامشخص"
+            )
+            
+            flash("اطلاعات تکمیلی با موفقیت ثبت شد.", "success")
+            
+            # بعد از ثبت موفق، همین صفحه رو با حالت تکمیل شده نمایش بده
+            return render_template("activate_confirm.html", customer=customer, form_completed=True)
+            
+        except Exception as e:
+            db.session.rollback()
+            flash(f"خطا در ثبت اطلاعات: {str(e)}", "danger")
+            return render_template("activate_confirm.html", customer=customer, form_completed=False)
+    
+    # برای GET request، صفحه فرم رو نمایش بده
+    return render_template("activate_confirm.html", customer=customer, form_completed=False)
 
 @bp.route("/add", methods=["GET", "POST"])
 @login_required
@@ -187,9 +235,10 @@ def add_customer():
             mobile_one = request.form.get("mobile_one", "").strip()
             issue_date = request.form.get("subscription_issue_date", "").strip()
             expiry_date = request.form.get("subscription_expiry_date", "").strip()
+            created_at_jalali = request.form.get("created_at_jalali", "").strip()
             
-            if not all([mobile_one, issue_date, expiry_date]):
-                flash("شماره موبایل، تاریخ صدور و تاریخ انقضا اجباری هستند.", "danger")
+            if not all([mobile_one, issue_date, expiry_date, created_at_jalali]):
+                flash("شماره موبایل، تاریخ صدور، تاریخ انقضا و تاریخ ثبت اجباری هستند.", "danger")
                 return redirect(url_for("customer.add_customer"))
             
             # بررسی فرمت شماره موبایل
@@ -215,8 +264,11 @@ def add_customer():
             try:
                 issue_date_obj = datetime.strptime(issue_date, "%Y-%m-%d")
                 expiry_date_obj = datetime.strptime(expiry_date, "%Y-%m-%d")
+                # تبدیل تاریخ شمسی به میلادی
+                year, month, day = map(int, created_at_jalali.split("/"))
+                created_at = jdatetime.datetime(year=year, month=month, day=day, hour=11, minute=0, second=0).togregorian()
             except ValueError:
-                flash("فرمت تاریخ نادرست است.", "danger")
+                flash("فرمت تاریخ نادرست است. از فرمت 1404/06/31 برای تاریخ ثبت استفاده کنید.", "danger")
                 return redirect(url_for("customer.add_customer"))
             
             # ایجاد مشتری جدید
@@ -245,6 +297,7 @@ def add_customer():
                 plan_type=request.form.get("plan_type", "").strip(),
                 previous_subscription_code=request.form.get("previous_subscription_code", "").strip(),
                 created_by=request.form.get("created_by", "").strip(),
+                created_at=created_at,
                 notes=request.form.get("notes", "").strip()
             )
             
@@ -285,39 +338,43 @@ def manage_users():
         per_page = 10
         query = Customer.query.order_by(Customer.id.desc())
         
+        # همیشه از request.args بگیر (برای GET و حفظ فیلترها)
         search_criteria = {
-            "first_name": "",
-            "last_name": "",
-            "mobile_one": "",
-            "mobile_two": "",
-            "phone_landline": "",
-            "city": ""
+            "first_name": request.args.get("first_name", "").strip(),
+            "last_name": request.args.get("last_name", "").strip(),
+            "mobile_one": request.args.get("mobile_one", "").strip(),
+            "mobile_two": request.args.get("mobile_two", "").strip(),
+            "phone_landline": request.args.get("phone_landline", "").strip(),
+            "city": request.args.get("city", "").strip()
         }
         
-        if request.method == "POST":
-            if "export_excel" not in request.form:
-                # جستجو
-                search_criteria = {
-                    "first_name": request.form.get("first_name", "").strip(),
-                    "last_name": request.form.get("last_name", "").strip(),
-                    "mobile_one": request.form.get("mobile_one", "").strip(),
-                    "mobile_two": request.form.get("mobile_two", "").strip(),
-                    "phone_landline": request.form.get("phone_landline", "").strip(),
-                    "city": request.form.get("city", "").strip()
-                }
-                
-                for key, value in search_criteria.items():
-                    if value:
-                        query = query.filter(getattr(Customer, key).ilike(f"%{value}%"))
+        # فقط در POST، فیلترها رو اعمال کن (جستجو)
+        if request.method == "POST" and "export_excel" not in request.form:
+            # مقادیر از فرم می‌آن
+            search_criteria = {
+                "first_name": request.form.get("first_name", "").strip(),
+                "last_name": request.form.get("last_name", "").strip(),
+                "mobile_one": request.form.get("mobile_one", "").strip(),
+                "mobile_two": request.form.get("mobile_two", "").strip(),
+                "phone_landline": request.form.get("phone_landline", "").strip(),
+                "city": request.form.get("city", "").strip()
+            }
+        
+        # اعمال فیلترها (همیشه، چه GET چه POST)
+        for key, value in search_criteria.items():
+            if value:
+                query = query.filter(getattr(Customer, key).ilike(f"%{value}%"))
             
             # اکسپورت اکسل
             if "export_excel" in request.form:
+                export_type = request.form.get("export_excel")  # full یا summary
                 customers = query.all()
                 export_data = []
                 
                 for c in customers:
                     # محاسبه تاریخ شمسی
                     shamsi_expiry = "نامشخص"
+                    shamsi_issue = "نامشخص"
                     if c.subscription_expiry_date:
                         try:
                             shamsi_expiry = jdatetime.datetime.fromgregorian(
@@ -325,6 +382,13 @@ def manage_users():
                             ).strftime('%Y/%m/%d')
                         except:
                             shamsi_expiry = "خطا در تبدیل"
+                    if c.subscription_issue_date:
+                        try:
+                            shamsi_issue = jdatetime.datetime.fromgregorian(
+                                datetime=c.subscription_issue_date
+                            ).strftime('%Y/%m/%d')
+                        except:
+                            shamsi_issue = "خطا در تبدیل"
                     
                     # محاسبه تعداد سرویس‌ها
                     service_count = 0
@@ -333,35 +397,81 @@ def manage_users():
                             SubscriptionCode=c.subscription_code
                         ).count()
                     
-                    export_data.append([
-                        c.subscription_code or '',
-                        c.first_name or '',
-                        c.last_name or '',
-                        c.car_type or 'نامشخص',
-                        c.marketer_name or 'نامشخص',
-                        c.phone_landline or 'نامشخص',
-                        c.mobile_one or '',
-                        c.city or 'نامشخص',
-                        c.address or 'نامشخص',
-                        shamsi_expiry,
-                        "اقساط" if c.plan_type == "اقساط" else "خیر",
-                        service_count
-                    ])
+                    if export_type == "full":
+                        # خروجی کامل با تمام فیلدهای Customer
+                        export_data.append([
+                            c.agency_id or 'نامشخص',
+                            c.subscription_code or '',
+                            c.marketer_name or 'نامشخص',
+                            c.first_name or '',
+                            c.last_name or '',
+                            c.car_plate or 'نامشخص',
+                            c.car_type or 'نامشخص',
+                            c.car_color or 'نامشخص',
+                            c.car_model or 'نامشخص',
+                            c.phone_landline or 'نامشخص',
+                            c.mobile_one or '',
+                            c.mobile_two or 'نامشخص',
+                            c.province or 'نامشخص',
+                            c.city or 'نامشخص',
+                            c.address or 'نامشخص',
+                            shamsi_issue,
+                            shamsi_expiry,
+                            c.subscription_amount or 0,
+                            c.national_code or 'نامشخص',
+                            'فعال' if c.subscription_status else 'غیرفعال',
+                            'بله' if c.blacklist else 'خیر',
+                            c.plan_type or 'نامشخص',
+                            c.previous_subscription_code or 'نامشخص',
+                            c.created_by or 'نامشخص',
+                            c.notes or 'نامشخص',
+                            service_count
+                        ])
+                    else:  # summary
+                        # خروجی خلاصه (ستون‌های فعلی)
+                        export_data.append([
+                            c.subscription_code or '',
+                            c.first_name or '',
+                            c.last_name or '',
+                            c.car_type or 'نامشخص',
+                            c.marketer_name or 'نامشخص',
+                            c.phone_landline or 'نامشخص',
+                            c.mobile_one or '',
+                            c.city or 'نامشخص',
+                            c.address or 'نامشخص',
+                            shamsi_expiry,
+                            "اقساط" if c.plan_type == "اقساط" else "خیر",
+                            service_count
+                        ])
                 
-                df = pd.DataFrame(export_data, columns=[
-                    'کد اشتراک', 'نام', 'نام خانوادگی', 'نوع خودرو', 'بازاریاب',
-                    'تلفن ثابت', 'موبایل 1', 'شهر', 'آدرس', 'تاریخ انقضا اشتراک',
-                    'اقساط', 'تعداد سرویس دریافتی'
-                ])
+                # تعریف ستون‌ها
+                if export_type == "full":
+                    columns = [
+                        'شناسه نمایندگی', 'کد اشتراک', 'نام بازاریاب', 'نام', 'نام خانوادگی',
+                        'پلاک خودرو', 'نوع خودرو', 'رنگ خودرو', 'مدل خودرو', 'تلفن ثابت',
+                        'موبایل 1', 'موبایل 2', 'استان', 'شهر', 'آدرس', 'تاریخ صدور اشتراک',
+                        'تاریخ انقضا اشتراک', 'مبلغ اشتراک', 'کد ملی', 'وضعیت اشتراک',
+                        'لیست سیاه', 'نوع طرح', 'کد اشتراک قبلی', 'ایجاد شده توسط', 'یادداشت',
+                        'تعداد سرویس دریافتی'
+                    ]
+                else:  # summary
+                    columns = [
+                        'کد اشتراک', 'نام', 'نام خانوادگی', 'نوع خودرو', 'بازاریاب',
+                        'تلفن ثابت', 'موبایل 1', 'شهر', 'آدرس', 'تاریخ انقضا اشتراک',
+                        'اقساط', 'تعداد سرویس دریافتی'
+                    ]
+                
+                df = pd.DataFrame(export_data, columns=columns)
                 
                 output = BytesIO()
                 df.to_excel(output, index=False)
                 output.seek(0)
                 
                 timestamp = jdatetime.datetime.now().strftime('%Y%m%d_%H%M%S')
+                filename = f"customers_full_{timestamp}.xlsx" if export_type == "full" else f"customers_summary_{timestamp}.xlsx"
                 return send_file(
                     output,
-                    download_name=f"customers_{timestamp}.xlsx",
+                    download_name=filename,
                     as_attachment=True
                 )
         
@@ -371,7 +481,6 @@ def manage_users():
         
         # اضافه کردن اطلاعات اضافی
         for customer in customers:
-            # تاریخ شمسی
             if customer.subscription_expiry_date:
                 try:
                     customer.shamsi_expiry = jdatetime.datetime.fromgregorian(
@@ -382,7 +491,6 @@ def manage_users():
             else:
                 customer.shamsi_expiry = "نامشخص"
             
-            # تعداد سرویس‌ها
             if customer.subscription_code:
                 customer.service_count = Service.query.filter_by(
                     SubscriptionCode=customer.subscription_code

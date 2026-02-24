@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, current_user
 from flask_bcrypt import Bcrypt
 from functools import wraps  # اضافه کردن wraps
+from flask_migrate import Migrate
 
 db = SQLAlchemy()
 login_manager = LoginManager()
@@ -27,6 +28,7 @@ def create_app():
     app.config.from_object("app.config.Config")
     
     db.init_app(app)
+    migrate = Migrate(app, db)
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
     bcrypt.init_app(app)
@@ -39,7 +41,7 @@ def create_app():
     from app.routes import main, auth, customer, service, search, operator, rescuer_garage
     app.register_blueprint(main.bp)
     app.register_blueprint(auth.bp)
-    app.register_blueprint(customer.bp)
+    app.register_blueprint(customer.bp, url_prefix='/customer')
     app.register_blueprint(service.bp)
     app.register_blueprint(search.bp)
     app.register_blueprint(operator.bp)

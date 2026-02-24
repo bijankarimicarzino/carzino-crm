@@ -84,8 +84,12 @@
                 <input type="date" class="form-control border-primary" name="subscription_expiry_date" required>
             </div>
             <div class="col-md-2">
+                <label class="form-label">تاریخ ثبت (شمسی) *</label>
+                <input type="text" class="form-control border-primary" name="created_at_jalali" placeholder="1404/06/31" required pattern="\d{4}/\d{2}/\d{2}">
+            </div>
+            <div class="col-md-2">
                 <label class="form-label">مبلغ اشتراک</label>
-                <input type="number" class="form-control border-primary" name="subscription_amount">
+                <input type="number" step="0.01" class="form-control border-primary" name="subscription_amount" value="0">
             </div>
             <div class="col-md-2">
                 <label class="form-label">کد ملی</label>

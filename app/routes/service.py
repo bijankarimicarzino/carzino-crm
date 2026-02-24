@@ -229,7 +229,7 @@ def edit_service(service_id):
                     api_key = "OWY0NWQyOGUtY2FkMy00ZWNhLThjNzItMDViNGRkN2NkNzBjZjE5Yzg5ZDhmNjczZDFjNDQ4MTFjYmNjYjE2Njg3MTQ="
                     url = "http://edge.ippanel.com/v1/api/send"
                     headers = {"Authorization": api_key, "Content-Type": "application/json"}
-                    satisfaction_url = url_for('service.submit_satisfaction', tracking_code=service.TrackingCode, _external=True)
+                    satisfaction_url = f"http://carzino-crm.ir/service/satisfaction/{service.TrackingCode}"
                     
                     data = {
                         "sending_type": "pattern",
@@ -356,8 +356,8 @@ def manage_services():
                             shamsi_request = jdatetime.datetime.fromgregorian(
                                 datetime=s.RequestDateTime
                             ).strftime('%Y/%m/%d %H:%M')
-                        except:
-                            shamsi_request = s.RequestDateTime.strftime('%Y/%m/%d %H:%M')
+                        except (ValueError, TypeError):
+                            shamsi_request = s.RequestDateTime.strftime('%Y/%m/%d %H:%M') if s.RequestDateTime else "نامشخص"
                     
                     export_data.append([
                         s.SubscriptionCode or '',
@@ -387,7 +387,8 @@ def manage_services():
                 return send_file(
                     output,
                     download_name=f"services_{timestamp}.xlsx",
-                    as_attachment=True
+                    as_attachment=True,
+                    mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                 )
         
         # صفحه‌بندی و نمایش
@@ -401,8 +402,8 @@ def manage_services():
                     service.shamsi_request = jdatetime.datetime.fromgregorian(
                         datetime=service.RequestDateTime
                     ).strftime('%Y/%m/%d %H:%M')
-                except:
-                    service.shamsi_request = service.RequestDateTime.strftime('%Y/%m/%d %H:%M')
+                except (ValueError, TypeError):
+                    service.shamsi_request = service.RequestDateTime.strftime('%Y/%m/%d %H:%M') if service.RequestDateTime else "نامشخص"
             else:
                 service.shamsi_request = "نامشخص"
         

@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-
 {% block content %}
 <div class="row">
     <div class="col-12">
@@ -30,14 +29,13 @@
                 <input type="text" class="form-control border-primary" name="mobile_two">
             </div>
             <div class="col-12 text-center mt-3">
-                <button type="submit" class="btn btn-primary btn-lg" >جستجو</button>
+                <button type="submit" class="btn btn-primary btn-lg">جستجو</button>
             </div>
         </form>
         {% if customers %}
             {% for customer in customers %}
                 <table class="table table-striped mt-3">
                     <thead class="table-dark">
-                    
                         <tr>
                             <th>کد اشتراک</th>
                             <th>نام</th>
@@ -67,7 +65,6 @@
                 {% if customer.services %}
                     <table class="table table-striped mt-3">
                         <thead class="table-dark">
-                        
                             <tr>
                                 <th>کد رهگیری</th>
                                 <th>نوع سرویس</th>
@@ -76,6 +73,7 @@
                                 <th>زمان پایان (شمسی)</th>
                                 <th>پرداخت شرکت</th>
                                 <th>پرداخت کاربر</th>
+                                <th>توضیحات</th> <!-- ستون جدید -->
                                 <th>عملیات</th>
                             </tr>
                         </thead>
@@ -89,6 +87,7 @@
                                     <td>{{ service.shamsi_end }}</td>
                                     <td>{{ service.CompanyPayment or 0 }}</td>
                                     <td>{{ service.UserPayment or 0 }}</td>
+                                    <td>{{ service.Description or 'بدون توضیح' }}</td> <!-- ستون جدید -->
                                     <td><a href="{{ url_for('service.edit_service', service_id=service.ServiceID) }}" class="btn btn-warning btn-sm">ویرایش</a></td>
                                 </tr>
                             {% endfor %}

@@ -1,9 +1,7 @@
 {% extends "base.html" %}
-
 {% block content %}
     <div class="container mt-4">
         <h1>مدیریت خدمات</h1>
-
         <!-- باکس جستجو و خروجی اکسل -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
@@ -15,7 +13,6 @@
                 {% endfor %}
             {% endif %}
         {% endwith %}
-
         <form action="{{ url_for('service.manage_services') }}" method="POST" class="mb-4">
             <div class="row">
                 <div class="col-md-3">
@@ -48,7 +45,6 @@
                 </div>
             </div>
         </form>
-
         <!-- جدول خدمات -->
         {% if services %}
             <div class="table-responsive">
@@ -65,6 +61,8 @@
                             <th>مبلغ پرداختی شرکت</th>
                             <th>مبلغ پرداختی کاربر</th>
                             <th>نوع سرویس</th>
+                            <th>توضیحات</th>
+                            <th>رضایت‌سنجی</th> <!-- ستون جدید -->
                             <th>عملیات</th>
                         </tr>
                     </thead>
@@ -81,6 +79,8 @@
                             <td>{{ service.CompanyPayment or 0 }}</td>
                             <td>{{ service.UserPayment or 0 }}</td>
                             <td>{{ service.ServiceType or 'نامشخص' }}</td>
+                            <td>{{ service.Description or 'بدون توضیح' }}</td>
+                            <td>{{ service.Satisfaction or 'نامشخص' }}</td> <!-- ستون جدید -->
                             <td>
                                 <div class="btn-group" role="group">
                                     <a href="{{ url_for('service.edit_service', service_id=service.ServiceID) }}" class="btn btn-warning btn-sm">ویرایش</a>
@@ -94,21 +94,21 @@
                     </tbody>
                 </table>
                 <!-- صفحه‌بندی -->
-<nav aria-label="Page navigation">
-    <ul class="pagination justify-content-center mt-3">
-        <li class="page-item {% if page == 1 %}disabled{% endif %}">
-            <a class="page-link" href="{{ url_for('service.manage_services', page=page-1) if page > 1 else '#' }}">قبلی</a>
-        </li>
-        {% for p in range(1, total_pages + 1) %}
-            <li class="page-item {% if p == page %}active{% endif %}">
-                <a class="page-link" href="{{ url_for('service.manage_services', page=p) }}">{{ p }}</a>
-            </li>
-        {% endfor %}
-        <li class="page-item {% if page == total_pages %}disabled{% endif %}">
-            <a class="page-link" href="{{ url_for('service.manage_services', page=page+1) if page < total_pages else '#' }}">بعدی</a>
-        </li>
-    </ul>
-</nav>
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center mt-3">
+                        <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                            <a class="page-link" href="{{ url_for('service.manage_services', page=page-1) if page > 1 else '#' }}">قبلی</a>
+                        </li>
+                        {% for p in range(1, total_pages + 1) %}
+                            <li class="page-item {% if p == page %}active{% endif %}">
+                                <a class="page-link" href="{{ url_for('service.manage_services', page=p) }}">{{ p }}</a>
+                            </li>
+                        {% endfor %}
+                        <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                            <a class="page-link" href="{{ url_for('service.manage_services', page=page+1) if page < total_pages else '#' }}">بعدی</a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
         {% else %}
             <p class="text-center">هیچ خدماتی یافت نشد.</p>

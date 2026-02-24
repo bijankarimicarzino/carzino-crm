@@ -16,42 +16,44 @@
             {% endif %}
         {% endwith %}
 
-        <form action="{{ url_for('customer.manage_users') }}" method="POST" class="mb-4">
-            <div class="row">
-                <div class="col-md-3">
-                    <label for="first_name">نام</label>
-                    <input type="text" class="form-control" id="first_name" name="first_name" value="">
-                </div>
-                <div class="col-md-3">
-                    <label for="last_name">نام خانوادگی</label>
-                    <input type="text" class="form-control" id="last_name" name="last_name" value="">
-                </div>
-                <div class="col-md-3">
-                    <label for="mobile_one">موبایل 1</label>
-                    <input type="text" class="form-control" id="mobile_one" name="mobile_one" value="">
-                </div>
-                <div class="col-md-3">
-                    <label for="mobile_two">موبایل 2</label>
-                    <input type="text" class="form-control" id="mobile_two" name="mobile_two" value="">
-                </div>
-                <div class="col-md-3">
-                    <label for="phone_landline">تلفن ثابت</label>
-                    <input type="text" class="form-control" id="phone_landline" name="phone_landline" value="">
-                </div>
-                <div class="col-md-3">
-                    <label for="city">شهر</label>
-                    <input type="text" class="form-control" id="city" name="city" value="">
-                </div>
+        <!-- فرم جستجو -->
+<form action="{{ url_for('customer.manage_users') }}" method="POST" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label for="first_name">نام</label>
+            <input type="text" class="form-control" id="first_name" name="first_name" value="">
+        </div>
+        <div class="col-md-3">
+            <label for="last_name">نام خانوادگی</label>
+            <input type="text" class="form-control" id="last_name" name="last_name" value="">
+        </div>
+        <div class="col-md-3">
+            <label for="mobile_one">موبایل 1</label>
+            <input type="text" class="form-control" id="mobile_one" name="mobile_one" value="">
+        </div>
+        <div class="col-md-3">
+            <label for="mobile_two">موبایل 2</label>
+            <input type="text" class="form-control" id="mobile_two" name="mobile_two" value="">
+        </div>
+        <div class="col-md-3">
+            <label for="phone_landline">تلفن ثابت</label>
+            <input type="text" class="form-control" id="phone_landline" name="phone_landline" value="">
+        </div>
+        <div class="col-md-3">
+            <label for="city">شهر</label>
+            <input type="text" class="form-control" id="city" name="city" value="">
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary btn-sm">جستجو</button>
+                <button type="submit" name="export_excel" value="full" class="btn btn-success btn-sm">خروجی کامل</button>
+                <button type="submit" name="export_excel" value="summary" class="btn btn-success btn-sm">خروجی خلاصه</button>
             </div>
-            <div class="row mt-3">
-                <div class="col-md-12">
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary btn-sm">جستجو</button>
-                        <button type="submit" name="export_excel" value="1" class="btn btn-success btn-sm">خروجی اکسل</button>
-                    </div>
-                </div>
-            </div>
-        </form>
+        </div>
+    </div>
+</form>
 
         <!-- فرم مستقل ایمپورت -->
         <form method="POST" action="{{ url_for('customer.import_excel') }}" enctype="multipart/form-data" class="mb-4">
@@ -116,19 +118,50 @@
                         {% endfor %}
                     </tbody>
                 </table>
-                <!-- صفحه‌بندی -->
+<!-- صفحه‌بندی -->
+<!-- صفحه‌بندی -->
 <nav aria-label="Page navigation">
     <ul class="pagination justify-content-center mt-3">
+        <!-- قبلی -->
         <li class="page-item {% if page == 1 %}disabled{% endif %}">
-            <a class="page-link" href="{{ url_for('customer.manage_users', page=page-1) if page > 1 else '#' }}">قبلی</a>
+            <a class="page-link" 
+               href="{{ url_for('customer.manage_users', page=page-1) if page > 1 else '#' }}"
+               tabindex="-1" aria-disabled="true">قبلی</a>
         </li>
-        {% for p in range(1, total_pages + 1) %}
+
+        <!-- صفحه اول -->
+        {% if page > 3 %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('customer.manage_users', page=1) }}">1</a>
+            </li>
+            {% if page > 4 %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+        {% endif %}
+
+        <!-- صفحات اطراف -->
+        {% set start = [page - 2, 1] | max %}
+        {% set end = [page + 2, total_pages] | min %}
+        {% for p in range(start, end + 1) %}
             <li class="page-item {% if p == page %}active{% endif %}">
                 <a class="page-link" href="{{ url_for('customer.manage_users', page=p) }}">{{ p }}</a>
             </li>
         {% endfor %}
+
+        <!-- صفحه آخر -->
+        {% if page < total_pages - 2 %}
+            {% if page < total_pages - 3 %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('customer.manage_users', page=total_pages) }}">{{ total_pages }}</a>
+            </li>
+        {% endif %}
+
+        <!-- بعدی -->
         <li class="page-item {% if page == total_pages %}disabled{% endif %}">
-            <a class="page-link" href="{{ url_for('customer.manage_users', page=page+1) if page < total_pages else '#' }}">بعدی</a>
+            <a class="page-link" 
+               href="{{ url_for('customer.manage_users', page=page+1) if page < total_pages else '#' }}">بعدی</a>
         </li>
     </ul>
 </nav>

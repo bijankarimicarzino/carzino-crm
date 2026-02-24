@@ -15,7 +15,8 @@
     {% if not session.get('otp_sent') %}
     <form method="POST" action="{{ url_for('customer.activate') }}" class="row g-3">
         <div class="col-12">
-            <label for="mobile_one" class="form-label">شماره موبایل</label>
+            <label for="mobile_one" class="form-label"> شماره موبایل به انگلیسی وارد کنید</label>
+            <label for="mobile_one" class="form-label"> برای فعالسازی 12ساعت بعد از تحویل کارت اقدام نمائید</label>
             <input type="text" class="form-control border-primary" id="mobile_one" name="mobile_one" placeholder="09xxxxxxxxx" required>
         </div>
         <div class="col-12 text-center">
